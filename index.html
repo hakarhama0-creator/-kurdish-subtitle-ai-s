@@ -1272,22 +1272,109 @@ updatePreview();
 
 </body>
 <script type="module">
+<script type="module">
 
 import { transcribeAudio } from "./transcription.js";
-
-const audioInput = document.getElementById("audioFile");
 
 const transcribeBtn = document.getElementById("transcribeBtn");
 
 const whisperStatus = document.getElementById("whisperStatus");
 
+function makeWav(audioBuffer) {
+
+    const sampleRate = 16000;
+
+    const channels = audioBuffer.numberOfChannels;
+
+    const length = audioBuffer.length;
+
+    const input = audioBuffer.getChannelData(0);
+
+    const ratio = audioBuffer.sampleRate / sampleRate;
+
+    const newLength = Math.floor(length / ratio);
+
+    const samples = new Float32Array(newLength);
+
+    for (let i = 0; i < newLength; i++) {
+
+        samples[i] = input[Math.floor(i * ratio)];
+
+    }
+
+    const buffer = new ArrayBuffer(44 + samples.length * 2);
+
+    const view = new DataView(buffer);
+
+    function writeString(offset, string) {
+
+        for (let i = 0; i < string.length; i++) {
+
+            view.setUint8(offset + i, string.charCodeAt(i));
+
+        }
+
+    }
+
+    writeString(0, "RIFF");
+
+    view.setUint32(4, 36 + samples.length * 2, true);
+
+    writeString(8, "WAVE");
+
+    writeString(12, "fmt ");
+
+    view.setUint32(16, 16, true);
+
+    view.setUint16(20, 1, true);
+
+    view.setUint16(22, 1, true);
+
+    view.setUint32(24, sampleRate, true);
+
+    view.setUint32(28, sampleRate * 2, true);
+
+    view.setUint16(32, 2, true);
+
+    view.setUint16(34, 16, true);
+
+    writeString(36, "data");
+
+    view.setUint32(40, samples.length * 2, true);
+
+    for (let i = 0; i < samples.length; i++) {
+
+        const s = Math.max(-1, Math.min(1, samples[i]));
+
+        view.setInt16(
+
+            44 + i * 2,
+
+            s < 0 ? s * 32768 : s * 32767,
+
+            true
+
+        );
+
+    }
+
+    return new Blob([buffer], { type: "audio/wav" });
+
+}
+
 transcribeBtn.addEventListener("click", async () => {
 
-    const file = audioInput.files[0];
+    const videoInput = Array.from(
 
-    if (!file) {
+        document.querySelectorAll('input[type="file"]')
 
-        alert("Please select an audio file first.");
+    ).find(input => /video/i.test(input.accept));
+
+    const videoFile = videoInput?.files?.[0];
+
+    if (!videoFile) {
+
+        alert("Please upload a video first.");
 
         return;
 
@@ -1295,11 +1382,29 @@ transcribeBtn.addEventListener("click", async () => {
 
     transcribeBtn.disabled = true;
 
-    whisperStatus.textContent = "Loading Whisper model...";
+    whisperStatus.textContent = "Extracting audio from video...";
+
+    let audioContext;
 
     try {
 
-        const result = await transcribeAudio(file, progress => {
+        audioContext = new (
+
+            window.AudioContext || window.webkitAudioContext
+
+        )();
+
+        const arrayBuffer = await videoFile.arrayBuffer();
+
+        const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
+
+        whisperStatus.textContent = "Preparing audio for Whisper...";
+
+        const wavBlob = makeWav(audioBuffer);
+
+        whisperStatus.textContent = "Loading Whisper AI...";
+
+        const result = await transcribeAudio(wavBlob, progress => {
 
             if (progress.status === "progress") {
 
@@ -1323,43 +1428,45 @@ transcribeBtn.addEventListener("click", async () => {
 
         } else if (result.text) {
 
-            subtitles = [{
+            window.addWhisperSubtitles([{
 
-                start: 0,
-
-                end: 5,
+                timestamp: [0, audioBuffer.duration],
 
                 text: result.text
 
-            }];
-
-            renderSubtitles();
+            }]);
 
         } else {
 
-            alert("No speech detected.");
+            throw new Error("No speech detected.");
 
         }
 
-        whisperStatus.textContent = "Transcription completed!";
+        whisperStatus.textContent = "Done!";
 
     } catch (error) {
 
         console.error(error);
 
-        whisperStatus.textContent =
+        whisperStatus.textContent = "Error: " + error.message;
 
-            "Error: " + error.message;
-
-        alert("Whisper failed. Please try a shorter audio file.");
+        alert("Transcription failed: " + error.message);
 
     } finally {
+
+        if (audioContext) {
+
+            await audioContext.close();
+
+        }
 
         transcribeBtn.disabled = false;
 
     }
 
 });
+
+</script>
 
 </script>
 </html>
