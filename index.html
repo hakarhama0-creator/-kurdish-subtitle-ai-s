@@ -1223,5 +1223,95 @@ updatePreview();
 </script>
 
 </body>
+<script type="module">
 
+import { transcribeAudio } from "./transcription.js";
+
+const audioInput = document.getElementById("audioFile");
+
+const transcribeBtn = document.getElementById("transcribeBtn");
+
+const whisperStatus = document.getElementById("whisperStatus");
+
+transcribeBtn.addEventListener("click", async () => {
+
+    const file = audioInput.files[0];
+
+    if (!file) {
+
+        alert("Please select an audio file first.");
+
+        return;
+
+    }
+
+    transcribeBtn.disabled = true;
+
+    whisperStatus.textContent = "Loading Whisper model...";
+
+    try {
+
+        const result = await transcribeAudio(file, progress => {
+
+            if (progress.status === "progress") {
+
+                whisperStatus.textContent =
+
+                    "Downloading model: " +
+
+                    Math.round(progress.progress || 0) + "%";
+
+            } else if (progress.status) {
+
+                whisperStatus.textContent = progress.status;
+
+            }
+
+        });
+
+        if (result.chunks && result.chunks.length > 0) {
+
+            window.addWhisperSubtitles(result.chunks);
+
+        } else if (result.text) {
+
+            subtitles = [{
+
+                start: 0,
+
+                end: 5,
+
+                text: result.text
+
+            }];
+
+            renderSubtitles();
+
+        } else {
+
+            alert("No speech detected.");
+
+        }
+
+        whisperStatus.textContent = "Transcription completed!";
+
+    } catch (error) {
+
+        console.error(error);
+
+        whisperStatus.textContent =
+
+            "Error: " + error.message;
+
+        alert("Whisper failed. Please try a shorter audio file.");
+
+    } finally {
+
+        transcribeBtn.disabled = false;
+
+    }
+
+});
+
+</script>
 </html>
