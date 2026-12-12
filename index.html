@@ -1237,7 +1237,33 @@ document.getElementById("srtFile")
 });
 
 // INITIALIZE
+// RECEIVE WHISPER RESULTS
 
+window.addWhisperSubtitles = function(chunks) {
+
+    if (!chunks || chunks.length === 0) {
+
+        alert("No speech was detected.");
+
+        return;
+
+    }
+
+    subtitles = chunks.map(chunk => ({
+
+        start: Math.max(0, Number(chunk.timestamp[0]) || 0),
+
+        end: Number(chunk.timestamp[1]) || 0,
+
+        text: chunk.text.trim()
+
+    })).filter(sub => sub.text.length > 0);
+
+    renderSubtitles();
+
+    alert("Whisper transcription completed!");
+
+};
 addSubtitle();
 
 updatePreview();
