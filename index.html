@@ -14,327 +14,301 @@
 
 <style>
 
-* {
+*{box-sizing:border-box}
 
-    box-sizing: border-box;
+body{
 
-}
+    margin:0;
 
-body {
+    background:#090e1b;
 
-    margin: 0;
+    color:#fff;
 
-    background: #090e1b;
-
-    color: #fff;
-
-    font-family: Arial, sans-serif;
+    font-family:Arial,sans-serif;
 
 }
 
-header {
+header{
 
-    background: #141c2e;
+    background:#141c2e;
 
-    padding: 18px;
+    padding:18px;
 
-    border-bottom: 1px solid #303b53;
-
-}
-
-header h1 {
-
-    font-size: 21px;
-
-    margin: 0 0 7px;
+    border-bottom:1px solid #303b53;
 
 }
 
-header p {
+header h1{
 
-    color: #aab5ca;
+    font-size:21px;
 
-    margin: 0;
-
-    font-size: 13px;
+    margin:0 0 7px;
 
 }
 
-main {
+header p{
 
-    max-width: 1100px;
+    color:#aab5ca;
 
-    margin: auto;
+    margin:0;
 
-    padding: 15px;
-
-}
-
-.card {
-
-    background: #141c2e;
-
-    border: 1px solid #303b53;
-
-    border-radius: 13px;
-
-    padding: 17px;
-
-    margin-bottom: 17px;
+    font-size:13px;
 
 }
 
-h2 {
+main{
 
-    font-size: 18px;
+    max-width:1100px;
 
-    margin-top: 0;
+    margin:auto;
 
-}
-
-button {
-
-    background: #7058f5;
-
-    color: white;
-
-    border: none;
-
-    border-radius: 8px;
-
-    padding: 11px 14px;
-
-    margin: 4px 2px;
-
-    cursor: pointer;
-
-    font-size: 13px;
+    padding:15px;
 
 }
 
-button.secondary {
+.card{
 
-    background: #29364f;
+    background:#141c2e;
 
-}
+    border:1px solid #303b53;
 
-button.danger {
+    border-radius:13px;
 
-    background: #bd394b;
+    padding:17px;
 
-}
-
-input, textarea, select {
-
-    width: 100%;
-
-    padding: 11px;
-
-    margin: 7px 0;
-
-    background: #090e1b;
-
-    color: white;
-
-    border: 1px solid #394761;
-
-    border-radius: 8px;
-
-    font-size: 14px;
+    margin-bottom:17px;
 
 }
 
-label {
+h2{font-size:18px;margin-top:0}
 
-    display: block;
+button{
 
-    color: #b9c4d7;
+    background:#7058f5;
 
-    font-size: 13px;
+    color:white;
 
-    margin-top: 8px;
+    border:none;
 
-}
+    border-radius:8px;
 
-video {
+    padding:11px 14px;
 
-    width: 100%;
+    margin:4px 2px;
 
-    background: #000;
+    cursor:pointer;
 
-    border-radius: 10px;
-
-    margin-top: 12px;
+    font-size:13px;
 
 }
 
-.preview {
+button:disabled{
 
-    background: #000;
+    opacity:.5;
 
-    height: 190px;
-
-    border-radius: 10px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    position: relative;
-
-    overflow: hidden;
-
-    margin-top: 12px;
+    cursor:not-allowed;
 
 }
 
-.preview video {
+button.secondary{background:#29364f}
 
-    width: 100%;
+button.danger{background:#bd394b}
 
-    height: 100%;
+input,textarea,select{
 
-    object-fit: contain;
+    width:100%;
 
-    margin: 0;
+    padding:11px;
 
-}
+    margin:7px 0;
 
-.subtitle-overlay {
+    background:#090e1b;
 
-    position: absolute;
+    color:white;
 
-    bottom: 15%;
+    border:1px solid #394761;
 
-    left: 5%;
+    border-radius:8px;
 
-    right: 5%;
-
-    text-align: center;
-
-    font-size: 23px;
-
-    font-weight: bold;
-
-    color: white;
-
-    text-shadow: 2px 2px 4px black;
-
-    pointer-events: none;
-
-    direction: auto;
+    font-size:14px;
 
 }
 
-.subtitle-row {
+label{
 
-    background: #0b1324;
+    display:block;
 
-    border: 1px solid #34415c;
+    color:#b9c4d7;
 
-    padding: 13px;
+    font-size:13px;
 
-    border-radius: 10px;
-
-    margin-top: 12px;
+    margin-top:8px;
 
 }
 
-.subtitle-row.active {
+video{
 
-    border: 2px solid #8069ff;
+    width:100%;
 
-}
+    background:#000;
 
-.subtitle-row textarea {
+    border-radius:10px;
 
-    min-height: 65px;
-
-    resize: vertical;
+    margin-top:12px;
 
 }
 
-.time-grid {
+.preview{
 
-    display: grid;
+    background:#000;
 
-    grid-template-columns: 1fr 1fr;
+    height:230px;
 
-    gap: 10px;
+    border-radius:10px;
 
-}
+    display:flex;
 
-.settings-grid {
+    align-items:center;
 
-    display: grid;
+    justify-content:center;
 
-    grid-template-columns: 1fr 1fr;
+    position:relative;
 
-    gap: 10px;
+    overflow:hidden;
 
-}
-
-.status {
-
-    color: #aab5ca;
-
-    font-size: 13px;
-
-    margin-top: 10px;
+    margin-top:12px;
 
 }
 
-.timeline {
+.preview video{
 
-    background: #090e1b;
+    width:100%;
 
-    padding: 12px;
+    height:100%;
 
-    border-radius: 9px;
+    object-fit:contain;
 
-    overflow-x: auto;
-
-}
-
-.timeline-item {
-
-    display: inline-block;
-
-    background: #7058f5;
-
-    padding: 9px;
-
-    margin: 4px;
-
-    border-radius: 6px;
-
-    font-size: 12px;
-
-    white-space: nowrap;
+    margin:0;
 
 }
 
-@media(max-width:600px) {
+.subtitle-overlay{
 
-    main {
+    position:absolute;
 
-        padding: 10px;
+    bottom:15%;
 
-    }
+    left:5%;
 
-    .settings-grid {
+    right:5%;
 
-        grid-template-columns: 1fr;
+    text-align:center;
 
-    }
+    font-size:23px;
 
-    button {
+    font-weight:bold;
 
-        padding: 11px;
+    color:white;
 
-    }
+    text-shadow:2px 2px 4px black;
+
+    pointer-events:none;
+
+    direction:auto;
+
+}
+
+.subtitle-row{
+
+    background:#0b1324;
+
+    border:1px solid #34415c;
+
+    padding:13px;
+
+    border-radius:10px;
+
+    margin-top:12px;
+
+}
+
+.subtitle-row textarea{
+
+    min-height:65px;
+
+    resize:vertical;
+
+}
+
+.time-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:10px;
+
+}
+
+.settings-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:10px;
+
+}
+
+.status{
+
+    color:#aab5ca;
+
+    font-size:13px;
+
+    margin-top:10px;
+
+    overflow-wrap:anywhere;
+
+}
+
+.timeline{
+
+    background:#090e1b;
+
+    padding:12px;
+
+    border-radius:9px;
+
+    overflow-x:auto;
+
+}
+
+.timeline-item{
+
+    display:inline-block;
+
+    background:#7058f5;
+
+    padding:9px;
+
+    margin:4px;
+
+    border-radius:6px;
+
+    font-size:12px;
+
+    white-space:nowrap;
+
+}
+
+@media(max-width:600px){
+
+    main{padding:10px}
+
+    .settings-grid{grid-template-columns:1fr}
+
+    button{padding:11px}
 
 }
 
@@ -353,29 +327,33 @@ video {
 </header>
 
 <main>
+
 <!-- WHISPER AI -->
 
 <section class="card">
 
-    <h2>🎙️ AI Speech Recognition (Whisper)</h2>
+<h2>🎙️ AI Speech Recognition (Whisper)</h2>
 
-    <label>Select Audio File</label>
+<p class="status">
 
-    <input type="file" id="audioFile" accept="audio/*">
+Upload a video below, then press Transcribe.
 
-    <button id="transcribeBtn">
+</p>
 
-        🎙️ Transcribe Audio
+<button id="transcribeBtn">
 
-    </button>
+🎙️ Transcribe Video
 
-    <p class="status" id="whisperStatus">
+</button>
 
-        Whisper is ready.
+<p class="status" id="whisperStatus">
 
-    </p>
+Whisper is ready.
+
+</p>
 
 </section>
+
 <!-- VIDEO UPLOAD -->
 
 <section class="card">
@@ -388,15 +366,15 @@ video {
 
 <div class="preview">
 
-    <video id="video" controls playsinline></video>
+<video id="video" controls playsinline></video>
 
-    <div class="subtitle-overlay" id="overlay"></div>
+<div class="subtitle-overlay" id="overlay"></div>
 
 </div>
 
 <p class="status" id="videoStatus">
 
-    No video selected
+No video selected
 
 </p>
 
@@ -410,21 +388,21 @@ video {
 
 <div class="time-grid">
 
-    <div>
+<div>
 
-        <label>Current Video Time</label>
+<label>Current Video Time</label>
 
-        <input id="currentTime" readonly value="00:00:00">
+<input id="currentTime" readonly value="00:00:00">
 
-    </div>
+</div>
 
-    <div>
+<div>
 
-        <label>Total Subtitles</label>
+<label>Total Subtitles</label>
 
-        <input id="totalCount" readonly value="0">
+<input id="totalCount" readonly value="0">
 
-    </div>
+</div>
 
 </div>
 
@@ -432,13 +410,13 @@ video {
 
 <button class="secondary" onclick="addAtCurrentTime()">
 
-    Add at Current Time
+Add at Current Time
 
 </button>
 
 <button class="secondary" onclick="importSRT()">
 
-    Import SRT
+Import SRT
 
 </button>
 
@@ -456,7 +434,7 @@ video {
 
 <div class="timeline" id="timeline">
 
-    No subtitles yet
+No subtitles yet
 
 </div>
 
@@ -470,47 +448,47 @@ video {
 
 <div class="settings-grid">
 
-    <div>
+<div>
 
-        <label>Font Size</label>
+<label>Font Size</label>
 
-        <input type="range" id="fontSize"
+<input type="range" id="fontSize"
 
-        min="14" max="45" value="23">
+min="14" max="45" value="23">
 
-    </div>
+</div>
 
-    <div>
+<div>
 
-        <label>Text Color</label>
+<label>Text Color</label>
 
-        <input type="color" id="fontColor" value="#ffffff">
+<input type="color" id="fontColor" value="#ffffff">
 
-    </div>
+</div>
 
-    <div>
+<div>
 
-        <label>Background Color</label>
+<label>Background Color</label>
 
-        <input type="color" id="backgroundColor" value="#000000">
+<input type="color" id="backgroundColor" value="#000000">
 
-    </div>
+</div>
 
-    <div>
+<div>
 
-        <label>Subtitle Position</label>
+<label>Subtitle Position</label>
 
-        <select id="position">
+<select id="position">
 
-            <option value="15%">Bottom</option>
+<option value="15%">Bottom</option>
 
-            <option value="50%">Center</option>
+<option value="50%">Center</option>
 
-            <option value="85%">Top</option>
+<option value="85%">Top</option>
 
-        </select>
+</select>
 
-    </div>
+</div>
 
 </div>
 
@@ -528,13 +506,13 @@ video {
 
 <button class="secondary" onclick="saveProject()">
 
-    💾 Save Project
+💾 Save Project
 
 </button>
 
 <button class="secondary" onclick="restoreProject()">
 
-    Restore Project
+Restore Project
 
 </button>
 
@@ -558,17 +536,19 @@ let subtitles = [];
 
 let videoURL = null;
 
+let audioSource = null;
+
 // VIDEO UPLOAD
 
 document.getElementById("videoFile")
 
-.addEventListener("change", function() {
+.addEventListener("change",function(){
 
     const file = this.files[0];
 
-    if (!file) return;
+    if(!file)return;
 
-    if (videoURL) {
+    if(videoURL){
 
         URL.revokeObjectURL(videoURL);
 
@@ -582,21 +562,27 @@ document.getElementById("videoFile")
 
         "Loaded: " + file.name;
 
+    whisperStatus.textContent =
+
+        "Video loaded. Ready for transcription.";
+
 });
 
 // TIME FUNCTIONS
 
-function formatTime(seconds) {
+function formatTime(seconds){
 
-    const h = Math.floor(seconds / 3600);
+    seconds = Math.max(0,Number(seconds)||0);
 
-    const m = Math.floor((seconds % 3600) / 60);
+    const h = Math.floor(seconds/3600);
 
-    const s = Math.floor(seconds % 60);
+    const m = Math.floor((seconds%3600)/60);
 
-    return String(h).padStart(2,"0") + ":" +
+    const s = Math.floor(seconds%60);
 
-           String(m).padStart(2,"0") + ":" +
+    return String(h).padStart(2,"0")+":"+
+
+           String(m).padStart(2,"0")+":"+
 
            String(s).padStart(2,"0");
 
@@ -604,15 +590,15 @@ function formatTime(seconds) {
 
 // ADD SUBTITLE
 
-function addSubtitle() {
+function addSubtitle(){
 
     subtitles.push({
 
-        start: 0,
+        start:0,
 
-        end: 3,
+        end:3,
 
-        text: "سڵاو، بەخێربێیت"
+        text:"سڵاو، بەخێربێیت"
 
     });
 
@@ -620,17 +606,17 @@ function addSubtitle() {
 
 }
 
-function addAtCurrentTime() {
+function addAtCurrentTime(){
 
-    const start = video.currentTime || 0;
+    const start = video.currentTime||0;
 
     subtitles.push({
 
-        start: start,
+        start:start,
 
-        end: start + 3,
+        end:start+3,
 
-        text: ""
+        text:""
 
     });
 
@@ -640,151 +626,151 @@ function addAtCurrentTime() {
 
 // RENDER SUBTITLES
 
-function renderSubtitles() {
+function renderSubtitles(){
 
-    subtitleList.innerHTML = "";
+    subtitleList.innerHTML="";
 
     document.getElementById("totalCount").value =
 
         subtitles.length;
 
-    subtitles.forEach((sub, index) => {
+    subtitles.forEach((sub,index)=>{
 
-        const row = document.createElement("div");
+        const row=document.createElement("div");
 
-        row.className = "subtitle-row";
+        row.className="subtitle-row";
 
-        const title = document.createElement("h3");
+        const title=document.createElement("h3");
 
-        title.textContent = "Subtitle " + (index + 1);
+        title.textContent="Subtitle "+(index+1);
 
         row.appendChild(title);
 
-        const grid = document.createElement("div");
+        const grid=document.createElement("div");
 
-        grid.className = "time-grid";
+        grid.className="time-grid";
 
-        const start = document.createElement("div");
+        const start=document.createElement("div");
 
-        const startLabel = document.createElement("label");
+        const startLabel=document.createElement("label");
 
-        startLabel.textContent = "Start Time (Seconds)";
+        startLabel.textContent="Start Time (Seconds)";
 
-        const startInput = document.createElement("input");
+        const startInput=document.createElement("input");
 
-        startInput.type = "number";
+        startInput.type="number";
 
-        startInput.min = "0";
+        startInput.min="0";
 
-        startInput.step = "0.1";
+        startInput.step="0.1";
 
-        startInput.value = sub.start;
+        startInput.value=sub.start;
 
-        startInput.addEventListener("change", function() {
+        startInput.addEventListener("change",function(){
 
-            sub.start = Math.max(0, Number(this.value) || 0);
-
-            renderTimeline();
-
-        });
-
-        start.append(startLabel, startInput);
-
-        const end = document.createElement("div");
-
-        const endLabel = document.createElement("label");
-
-        endLabel.textContent = "End Time (Seconds)";
-
-        const endInput = document.createElement("input");
-
-        endInput.type = "number";
-
-        endInput.min = "0";
-
-        endInput.step = "0.1";
-
-        endInput.value = sub.end;
-
-        endInput.addEventListener("change", function() {
-
-            sub.end = Math.max(0, Number(this.value) || 0);
+            sub.start=Math.max(0,Number(this.value)||0);
 
             renderTimeline();
 
         });
 
-        end.append(endLabel, endInput);
+        start.append(startLabel,startInput);
 
-        grid.append(start, end);
+        const end=document.createElement("div");
+
+        const endLabel=document.createElement("label");
+
+        endLabel.textContent="End Time (Seconds)";
+
+        const endInput=document.createElement("input");
+
+        endInput.type="number";
+
+        endInput.min="0";
+
+        endInput.step="0.1";
+
+        endInput.value=sub.end;
+
+        endInput.addEventListener("change",function(){
+
+            sub.end=Math.max(0,Number(this.value)||0);
+
+            renderTimeline();
+
+        });
+
+        end.append(endLabel,endInput);
+
+        grid.append(start,end);
 
         row.appendChild(grid);
 
-        const textLabel = document.createElement("label");
+        const textLabel=document.createElement("label");
 
-        textLabel.textContent = "Subtitle Text";
+        textLabel.textContent="Subtitle Text";
 
-        const textarea = document.createElement("textarea");
+        const textarea=document.createElement("textarea");
 
-        textarea.value = sub.text;
+        textarea.value=sub.text;
 
-        textarea.addEventListener("input", function() {
+        textarea.addEventListener("input",function(){
 
-            sub.text = this.value;
+            sub.text=this.value;
 
             updatePreview();
 
         });
 
-        row.append(textLabel, textarea);
+        row.append(textLabel,textarea);
 
-        const deleteButton = document.createElement("button");
+        const deleteButton=document.createElement("button");
 
-        deleteButton.className = "danger";
+        deleteButton.className="danger";
 
-        deleteButton.textContent = "Delete";
+        deleteButton.textContent="Delete";
 
-        deleteButton.addEventListener("click", function() {
+        deleteButton.addEventListener("click",function(){
 
-            subtitles.splice(index, 1);
+            subtitles.splice(index,1);
 
             renderSubtitles();
 
         });
 
-        const splitButton = document.createElement("button");
+        const splitButton=document.createElement("button");
 
-        splitButton.className = "secondary";
+        splitButton.className="secondary";
 
-        splitButton.textContent = "Split";
+        splitButton.textContent="Split";
 
-        splitButton.addEventListener("click", function() {
+        splitButton.addEventListener("click",function(){
 
             splitSubtitle(index);
 
         });
 
-        const mergeButton = document.createElement("button");
+        const mergeButton=document.createElement("button");
 
-        mergeButton.className = "secondary";
+        mergeButton.className="secondary";
 
-        mergeButton.textContent = "Merge Next";
+        mergeButton.textContent="Merge Next";
 
-        mergeButton.addEventListener("click", function() {
+        mergeButton.addEventListener("click",function(){
 
             mergeSubtitle(index);
 
         });
 
-        const previewButton = document.createElement("button");
+        const previewButton=document.createElement("button");
 
-        previewButton.className = "secondary";
+        previewButton.className="secondary";
 
-        previewButton.textContent = "Go to Start";
+        previewButton.textContent="Go to Start";
 
-        previewButton.addEventListener("click", function() {
+        previewButton.addEventListener("click",function(){
 
-            video.currentTime = sub.start;
+            video.currentTime=sub.start;
 
             video.play();
 
@@ -814,13 +800,13 @@ function renderSubtitles() {
 
 // SPLIT SUBTITLE
 
-function splitSubtitle(index) {
+function splitSubtitle(index){
 
-    const sub = subtitles[index];
+    const sub=subtitles[index];
 
-    const words = sub.text.trim().split(/\s+/);
+    const words=sub.text.trim().split(/\s+/);
 
-    if (words.length < 2) {
+    if(words.length<2){
 
         alert("Text must contain at least two words.");
 
@@ -828,33 +814,29 @@ function splitSubtitle(index) {
 
     }
 
-    const middle = Math.ceil(words.length / 2);
+    const middle=Math.ceil(words.length/2);
 
-    const middleTime = (sub.start + sub.end) / 2;
+    const middleTime=(sub.start+sub.end)/2;
 
-    const firstText = words.slice(0, middle).join(" ");
-
-    const secondText = words.slice(middle).join(" ");
-
-    subtitles.splice(index, 1,
+    subtitles.splice(index,1,
 
         {
 
-            start: sub.start,
+            start:sub.start,
 
-            end: middleTime,
+            end:middleTime,
 
-            text: firstText
+            text:words.slice(0,middle).join(" ")
 
         },
 
         {
 
-            start: middleTime,
+            start:middleTime,
 
-            end: sub.end,
+            end:sub.end,
 
-            text: secondText
+            text:words.slice(middle).join(" ")
 
         }
 
@@ -866,9 +848,9 @@ function splitSubtitle(index) {
 
 // MERGE SUBTITLE
 
-function mergeSubtitle(index) {
+function mergeSubtitle(index){
 
-    if (index >= subtitles.length - 1) {
+    if(index>=subtitles.length-1){
 
         alert("There is no next subtitle.");
 
@@ -876,15 +858,15 @@ function mergeSubtitle(index) {
 
     }
 
-    const first = subtitles[index];
+    const first=subtitles[index];
 
-    const second = subtitles[index + 1];
+    const second=subtitles[index+1];
 
-    first.end = Math.max(first.end, second.end);
+    first.end=Math.max(first.end,second.end);
 
-    first.text = first.text + " " + second.text;
+    first.text=first.text+" "+second.text;
 
-    subtitles.splice(index + 1, 1);
+    subtitles.splice(index+1,1);
 
     renderSubtitles();
 
@@ -892,29 +874,29 @@ function mergeSubtitle(index) {
 
 // TIMELINE
 
-function renderTimeline() {
+function renderTimeline(){
 
-    const timeline = document.getElementById("timeline");
+    const timeline=document.getElementById("timeline");
 
-    timeline.innerHTML = "";
+    timeline.innerHTML="";
 
-    subtitles.forEach((sub, index) => {
+    subtitles.forEach((sub,index)=>{
 
-        const item = document.createElement("span");
+        const item=document.createElement("span");
 
-        item.className = "timeline-item";
+        item.className="timeline-item";
 
-        item.textContent =
+        item.textContent=
 
-            "#" + (index + 1) + " " +
+            "#"+(index+1)+" "+
 
-            formatTime(sub.start) + " - " +
+            formatTime(sub.start)+" - "+
 
             formatTime(sub.end);
 
-        item.addEventListener("click", function() {
+        item.addEventListener("click",function(){
 
-            video.currentTime = sub.start;
+            video.currentTime=sub.start;
 
         });
 
@@ -922,9 +904,9 @@ function renderTimeline() {
 
     });
 
-    if (subtitles.length === 0) {
+    if(subtitles.length===0){
 
-        timeline.textContent = "No subtitles yet";
+        timeline.textContent="No subtitles yet";
 
     }
 
@@ -932,57 +914,55 @@ function renderTimeline() {
 
 // LIVE PREVIEW
 
-function updatePreview() {
+function updatePreview(){
 
-    const size = document.getElementById("fontSize").value;
+    const size=document.getElementById("fontSize").value;
 
-    const color = document.getElementById("fontColor").value;
+    const color=document.getElementById("fontColor").value;
 
-    const background =
+    const background=document.getElementById("backgroundColor").value;
 
-        document.getElementById("backgroundColor").value;
+    const position=document.getElementById("position").value;
 
-    const position = document.getElementById("position").value;
+    overlay.style.fontSize=size+"px";
 
-    overlay.style.fontSize = size + "px";
+    overlay.style.color=color;
 
-    overlay.style.color = color;
+    overlay.style.backgroundColor=background+"99";
 
-    overlay.style.backgroundColor = background + "99";
-
-    overlay.style.bottom = position;
+    overlay.style.bottom=position;
 
 }
 
 // VIDEO SYNCHRONIZATION
 
-video.addEventListener("timeupdate", function() {
+video.addEventListener("timeupdate",function(){
 
-    const current = video.currentTime;
+    const current=video.currentTime;
 
     document.getElementById("currentTime").value =
 
         formatTime(current);
 
-    const active = subtitles.find(sub =>
+    const active=subtitles.find(sub=>
 
-        current >= sub.start && current <= sub.end
+        current>=sub.start && current<=sub.end
 
     );
 
-    overlay.textContent = active ? active.text : "";
+    overlay.textContent=active?active.text:"";
 
 });
 
 // STYLE EVENTS
 
-["fontSize", "fontColor", "backgroundColor", "position"]
+["fontSize","fontColor","backgroundColor","position"]
 
-.forEach(id => {
+.forEach(id=>{
 
     document.getElementById(id).addEventListener(
 
-        "input", updatePreview
+        "input",updatePreview
 
     );
 
@@ -990,65 +970,77 @@ video.addEventListener("timeupdate", function() {
 
 // SRT TIME CONVERSION
 
-function srtTime(seconds) {
+function srtTime(seconds){
 
-    const ms = Math.floor((seconds % 1) * 1000);
+    const totalMs=Math.round(seconds*1000);
 
-    const time = formatTime(seconds);
+    const h=Math.floor(totalMs/3600000);
 
-    return time + "," + String(ms).padStart(3,"0");
+    const m=Math.floor((totalMs%3600000)/60000);
+
+    const s=Math.floor((totalMs%60000)/1000);
+
+    const ms=totalMs%1000;
+
+    return String(h).padStart(2,"0")+":"+
+
+           String(m).padStart(2,"0")+":"+
+
+           String(s).padStart(2,"0")+","+
+
+           String(ms).padStart(3,"0");
 
 }
 
 // EXPORT SRT
 
-function exportSRT() {
+function exportSRT(){
 
-    const content = subtitles.map((sub, index) => {
+    const content=subtitles.map((sub,index)=>{
 
-        return (index + 1) + "\n" +
+        return (index+1)+"\n"+
 
-        srtTime(sub.start) + " --> " +
+        srtTime(sub.start)+" --> "+
 
-        srtTime(sub.end) + "\n" +
+        srtTime(sub.end)+"\n"+
 
-        sub.text + "\n";
+        sub.text+"\n";
 
     }).join("\n");
 
-    downloadFile(content, "subtitles.srt");
+    downloadFile(content,"subtitles.srt");
 
 }
 
 // EXPORT TXT
 
-function exportTXT() {
+function exportTXT(){
 
-    const content = subtitles.map(sub => sub.text).join("\n");
+    const content=subtitles.map(sub=>sub.text).join("\n");
 
-    downloadFile(content, "subtitles.txt");
+    downloadFile(content,"subtitles.txt");
 
 }
 
 // DOWNLOAD FILE
 
-function downloadFile(content, filename) {
+function downloadFile(content,filename){
 
-    const blob = new Blob(
+    const blob=new Blob(
 
         [content],
 
-        {type: "text/plain;charset=utf-8"}
+        {type:"text/plain;charset=utf-8"}
 
     );
 
-    const url = URL.createObjectURL(blob);
+    const url=URL.createObjectURL(blob);
 
-    const link = document.createElement("a");
+    const link=document.createElement("a");
 
-    link.href = url;
+    link.href=url;
 
-    link.download = filename;
+    link.download=filename;
 
     document.body.appendChild(link);
 
@@ -1056,35 +1048,33 @@ function downloadFile(content, filename) {
 
     link.remove();
 
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
 
 }
 
 // SAVE PROJECT
 
-function saveProject() {
+function saveProject(){
 
-    const project = {
+    const project={
 
-        subtitles: subtitles,
+        subtitles:subtitles,
 
-        settings: {
+        settings:{
 
-            fontSize: document.getElementById("fontSize").value,
+            fontSize:document.getElementById("fontSize").value,
 
-            fontColor: document.getElementById("fontColor").value,
+            fontColor:document.getElementById("fontColor").value,
 
-            backgroundColor:
+            backgroundColor:document.getElementById("backgroundColor").value,
 
-                document.getElementById("backgroundColor").value,
-
-            position: document.getElementById("position").value
+            position:document.getElementById("position").value
 
         }
 
     };
 
-    try {
+    try{
 
         localStorage.setItem(
 
@@ -1098,7 +1088,7 @@ function saveProject() {
 
             "Project saved successfully!";
 
-    } catch (error) {
+    }catch(error){
 
         document.getElementById("saveStatus").textContent =
 
@@ -1110,11 +1100,11 @@ function saveProject() {
 
 // RESTORE PROJECT
 
-function restoreProject() {
+function restoreProject(){
 
-    const saved = localStorage.getItem("kurdishSubtitleProject");
+    const saved=localStorage.getItem("kurdishSubtitleProject");
 
-    if (!saved) {
+    if(!saved){
 
         alert("No saved project found.");
 
@@ -1122,31 +1112,29 @@ function restoreProject() {
 
     }
 
-    try {
+    try{
 
-        const project = JSON.parse(saved);
+        const project=JSON.parse(saved);
 
-        subtitles = project.subtitles || [];
+        subtitles=project.subtitles||[];
 
-        const settings = project.settings || {};
+        const settings=project.settings||{};
 
-        if (settings.fontSize)
+        if(settings.fontSize)
 
-            document.getElementById("fontSize").value = settings.fontSize;
+            document.getElementById("fontSize").value=settings.fontSize;
 
-        if (settings.fontColor)
+        if(settings.fontColor)
 
-            document.getElementById("fontColor").value = settings.fontColor;
+            document.getElementById("fontColor").value=settings.fontColor;
 
-        if (settings.backgroundColor)
+        if(settings.backgroundColor)
 
-            document.getElementById("backgroundColor").value =
+            document.getElementById("backgroundColor").value=settings.backgroundColor;
 
-                settings.backgroundColor;
+        if(settings.position)
 
-        if (settings.position)
-
-            document.getElementById("position").value = settings.position;
+            document.getElementById("position").value=settings.position;
 
         renderSubtitles();
 
@@ -1154,7 +1142,7 @@ function restoreProject() {
 
         alert("Project restored successfully!");
 
-    } catch (error) {
+    }catch(error){
 
         alert("Could not restore project.");
 
@@ -1164,7 +1152,7 @@ function restoreProject() {
 
 // IMPORT SRT
 
-function importSRT() {
+function importSRT(){
 
     document.getElementById("srtFile").click();
 
@@ -1172,207 +1160,143 @@ function importSRT() {
 
 document.getElementById("srtFile")
 
-.addEventListener("change", async function() {
+.addEventListener("change",async function(){
 
-    const file = this.files[0];
+    const file=this.files[0];
 
-    if (!file) return;
+    if(!file)return;
 
-    const text = await file.text();
+    const text=await file.text();
 
-    const blocks = text.trim().split(/\r?\n\s*\r?\n/);
+    const blocks=text.trim().split(/\r?\n\s*\r?\n/);
 
-    const imported = [];
+    const imported=[];
 
-    blocks.forEach(block => {
+    blocks.forEach(block=>{
 
-        const lines = block.split(/\r?\n/);
+        const lines=block.split(/\r?\n/);
 
-        const timeLine = lines.find(line => line.includes("-->"));
+        const timeLine=lines.find(line=>line.includes("-->"));
 
-        if (!timeLine) return;
+        if(!timeLine)return;
 
-        const times = timeLine.split("-->");
+        const times=timeLine.split("-->");
 
-        const parseTime = value => {
+        const parseTime=value=>{
 
-            const parts = value.trim().replace(",", ".").split(":");
+            const parts=value.trim().replace(",",".").split(":");
 
-            return Number(parts[0]) * 3600 +
+            return Number(parts[0])*3600+
 
-                   Number(parts[1]) * 60 +
+                   Number(parts[1])*60+
 
                    Number(parts[2]);
 
         };
 
-        const start = parseTime(times[0]);
+        const start=parseTime(times[0]);
 
-        const end = parseTime(times[1]);
+        const end=parseTime(times[1]);
 
-        const timeIndex = lines.indexOf(timeLine);
+        const timeIndex=lines.indexOf(timeLine);
 
-        const subtitleText = lines.slice(timeIndex + 1).join("\n");
+        const subtitleText=lines.slice(timeIndex+1).join("\n");
 
         imported.push({
 
-            start: start,
+            start:start,
 
-            end: end,
+            end:end,
 
-            text: subtitleText
+            text:subtitleText
 
         });
 
     });
 
-    subtitles = imported;
+    subtitles=imported;
 
     renderSubtitles();
 
     alert("SRT imported successfully!");
 
-    this.value = "";
+    this.value="";
 
 });
 
-// INITIALIZE
 // RECEIVE WHISPER RESULTS
 
-window.addWhisperSubtitles = function(chunks) {
+window.addWhisperSubtitles=function(chunks){
 
-    if (!chunks || chunks.length === 0) {
+    if(!chunks||chunks.length===0){
 
-        alert("No speech was detected.");
-
-        return;
+        throw new Error("No speech was detected.");
 
     }
 
-    subtitles = chunks.map(chunk => ({
+    subtitles=chunks.map(chunk=>({
 
-        start: Math.max(0, Number(chunk.timestamp[0]) || 0),
+        start:Math.max(0,Number(chunk.timestamp[0])||0),
 
-        end: Number(chunk.timestamp[1]) || 0,
+        end:Number(chunk.timestamp[1])||0,
 
-        text: chunk.text.trim()
+        text:(chunk.text||"").trim()
 
-    })).filter(sub => sub.text.length > 0);
+    })).filter(sub=>sub.text.length>0);
 
     renderSubtitles();
 
-    alert("Whisper transcription completed!");
-
 };
+
+// INITIALIZE
+
 addSubtitle();
 
 updatePreview();
 
 </script>
 
-</body>
-<script type="module">
+<!-- WHISPER MODULE -->
+
 <script type="module">
 
 import { transcribeAudio } from "./transcription.js";
 
-const transcribeBtn = document.getElementById("transcribeBtn");
+const transcribeBtn=document.getElementById("transcribeBtn");
 
-const whisperStatus = document.getElementById("whisperStatus");
+const whisperStatus=document.getElementById("whisperStatus");
 
-function makeWav(audioBuffer) {
+function getAudioMimeType(){
 
-    const sampleRate = 16000;
+    const types=[
 
-    const channels = audioBuffer.numberOfChannels;
+        "audio/mp4",
 
-    const length = audioBuffer.length;
+        "audio/webm;codecs=opus",
 
-    const input = audioBuffer.getChannelData(0);
+        "audio/webm",
 
-    const ratio = audioBuffer.sampleRate / sampleRate;
+        "audio/mp4;codecs=mp4a.40.2"
 
-    const newLength = Math.floor(length / ratio);
+    ];
 
-    const samples = new Float32Array(newLength);
+    for(const type of types){
 
-    for (let i = 0; i < newLength; i++) {
+        if(MediaRecorder.isTypeSupported(type)){
 
-        samples[i] = input[Math.floor(i * ratio)];
-
-    }
-
-    const buffer = new ArrayBuffer(44 + samples.length * 2);
-
-    const view = new DataView(buffer);
-
-    function writeString(offset, string) {
-
-        for (let i = 0; i < string.length; i++) {
-
-            view.setUint8(offset + i, string.charCodeAt(i));
+            return type;
 
         }
 
     }
 
-    writeString(0, "RIFF");
-
-    view.setUint32(4, 36 + samples.length * 2, true);
-
-    writeString(8, "WAVE");
-
-    writeString(12, "fmt ");
-
-    view.setUint32(16, 16, true);
-
-    view.setUint16(20, 1, true);
-
-    view.setUint16(22, 1, true);
-
-    view.setUint32(24, sampleRate, true);
-
-    view.setUint32(28, sampleRate * 2, true);
-
-    view.setUint16(32, 2, true);
-
-    view.setUint16(34, 16, true);
-
-    writeString(36, "data");
-
-    view.setUint32(40, samples.length * 2, true);
-
-    for (let i = 0; i < samples.length; i++) {
-
-        const s = Math.max(-1, Math.min(1, samples[i]));
-
-        view.setInt16(
-
-            44 + i * 2,
-
-            s < 0 ? s * 32768 : s * 32767,
-
-            true
-
-        );
-
-    }
-
-    return new Blob([buffer], { type: "audio/wav" });
+    return "";
 
 }
 
-transcribeBtn.addEventListener("click", async () => {
+transcribeBtn.addEventListener("click",async()=>{
 
-    const videoInput = Array.from(
-
-        document.querySelectorAll('input[type="file"]')
-
-    ).find(input => /video/i.test(input.accept));
-
-    const videoFile = videoInput?.files?.[0];
-
-    if (!videoFile) {
+    if(!video.src || !video.duration){
 
         alert("Please upload a video first.");
 
@@ -1380,87 +1304,227 @@ transcribeBtn.addEventListener("click", async () => {
 
     }
 
-    transcribeBtn.disabled = true;
+    if(!window.MediaRecorder){
 
-    whisperStatus.textContent = "Extracting audio from video...";
+        whisperStatus.textContent=
 
-    let audioContext;
+            "This browser does not support MediaRecorder.";
 
-    try {
+        return;
 
-        audioContext = new (
+    }
 
-            window.AudioContext || window.webkitAudioContext
+    transcribeBtn.disabled=true;
 
-        )();
+    let audioContext=null;
 
-        const arrayBuffer = await videoFile.arrayBuffer();
+    let recorder=null;
 
-        const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
+    try{
 
-        whisperStatus.textContent = "Preparing audio for Whisper...";
+        whisperStatus.textContent="Preparing video audio...";
 
-        const wavBlob = makeWav(audioBuffer);
+        if(video.paused===false){
 
-        whisperStatus.textContent = "Loading Whisper AI...";
+            video.pause();
 
-        const result = await transcribeAudio(wavBlob, progress => {
+        }
 
-            if (progress.status === "progress") {
+        video.currentTime=0;
 
-                whisperStatus.textContent =
+        await new Promise(resolve=>{
 
-                    "Downloading model: " +
+            if(video.readyState>=2){
 
-                    Math.round(progress.progress || 0) + "%";
+                resolve();
 
-            } else if (progress.status) {
+            }else{
 
-                whisperStatus.textContent = progress.status;
+                video.addEventListener("loadeddata",resolve,{once:true});
 
             }
 
         });
 
-        if (result.chunks && result.chunks.length > 0) {
+        audioContext=new (
+
+            window.AudioContext ||
+
+            window.webkitAudioContext
+
+        )();
+
+        await audioContext.resume();
+
+        if(!audioSource){
+
+            audioSource=
+
+                audioContext.createMediaElementSource(video);
+
+            const destination=
+
+                audioContext.createMediaStreamDestination();
+
+            audioSource.connect(audioContext.destination);
+
+            audioSource.connect(destination);
+
+            video.audioDestination=destination;
+
+        }
+
+        const stream=video.audioDestination.stream;
+
+        const mimeType=getAudioMimeType();
+
+        recorder=mimeType
+
+            ?new MediaRecorder(stream,{mimeType})
+
+            :new MediaRecorder(stream);
+
+        const audioChunks=[];
+
+        recorder.ondataavailable=event=>{
+
+            if(event.data && event.data.size>0){
+
+                audioChunks.push(event.data);
+
+            }
+
+        };
+
+        const recordingFinished=new Promise((resolve,reject)=>{
+
+            recorder.onstop=()=>{
+
+                const blob=new Blob(
+
+                    audioChunks,
+
+                    {type:recorder.mimeType||"audio/mp4"}
+
+                );
+
+                resolve(blob);
+
+            };
+
+            recorder.onerror=event=>{
+
+                reject(event.error||new Error("Recording failed."));
+
+            };
+
+        });
+
+        whisperStatus.textContent=
+
+            "Recording video audio. Please wait...";
+
+        recorder.start();
+
+        await video.play();
+
+        await new Promise((resolve,reject)=>{
+
+            video.addEventListener("ended",resolve,{once:true});
+
+            video.addEventListener("error",()=>{
+
+                reject(new Error("Video playback failed."));
+
+            },{once:true});
+
+        });
+
+        recorder.stop();
+
+        const audioBlob=await recordingFinished;
+
+        if(audioBlob.size===0){
+
+            throw new Error("No audio was recorded from the video.");
+
+        }
+
+        whisperStatus.textContent=
+
+            "Loading Whisper AI model...";
+
+        const result=await transcribeAudio(
+
+            audioBlob,
+
+            progress=>{
+
+                if(progress.status==="progress"){
+
+                    whisperStatus.textContent=
+
+                        "Downloading model: "+
+
+                        Math.round(progress.progress||0)+"%";
+
+                }else if(progress.status){
+
+                    whisperStatus.textContent=progress.status;
+
+                }
+
+            }
+
+        );
+
+        if(result.chunks && result.chunks.length>0){
 
             window.addWhisperSubtitles(result.chunks);
 
-        } else if (result.text) {
+        }else if(result.text){
 
             window.addWhisperSubtitles([{
 
-                timestamp: [0, audioBuffer.duration],
+                timestamp:[0,video.duration],
 
-                text: result.text
+                text:result.text
 
             }]);
 
-        } else {
+        }else{
 
             throw new Error("No speech detected.");
 
         }
 
-        whisperStatus.textContent = "Done!";
+        whisperStatus.textContent=
 
-    } catch (error) {
+            "Done! Subtitles created successfully.";
+
+    }catch(error){
 
         console.error(error);
 
-        whisperStatus.textContent = "Error: " + error.message;
+        whisperStatus.textContent=
 
-        alert("Transcription failed: " + error.message);
+            "Error: "+(error.message||String(error));
 
-    } finally {
+    }finally{
 
-        if (audioContext) {
+        if(recorder && recorder.state!=="inactive"){
+
+            recorder.stop();
+
+        }
+
+        if(audioContext){
 
             await audioContext.close();
 
         }
 
-        transcribeBtn.disabled = false;
+        transcribeBtn.disabled=false;
 
     }
 
@@ -1468,5 +1532,6 @@ transcribeBtn.addEventListener("click", async () => {
 
 </script>
 
-</script>
+</body>
+
 </html>
