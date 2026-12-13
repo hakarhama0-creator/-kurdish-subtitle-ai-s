@@ -879,6 +879,8 @@ transcribeBtn.addEventListener("click",async()=>{
         const result = await transcribeAudio(
             audioBlob,
             progress=>{
+                whisperStatus.textContent = "Whisper result: " + JSON.stringify(result).slice(0,1500);
+return;
                 if(progress.status==="progress"){
                     whisperStatus.textContent =
                         "Downloading Whisper model: "+
