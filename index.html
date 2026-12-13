@@ -876,21 +876,21 @@ transcribeBtn.addEventListener("click",async()=>{
         whisperStatus.textContent =
             "Audio captured. Loading Whisper AI model...";
 
-        const result = await transcribeAudio(
-            audioBlob,
-            progress=>{
-                whisperStatus.textContent = "Whisper result: " + JSON.stringify(result).slice(0,1500);
-return;
-                if(progress.status==="progress"){
-                    whisperStatus.textContent =
-                        "Downloading Whisper model: "+
-                        Math.round(progress.progress||0)+"%";
-                }else if(progress.status){
-                    whisperStatus.textContent =
-                        "Whisper: "+progress.status;
-                }
-            }
-        );
+     
+const result = await transcribeAudio(
+    audioBlob,
+    progress=>{
+        if(progress.status==="progress"){
+            whisperStatus.textContent =
+                "Downloading Whisper model: "+
+                Math.round(progress.progress||0)+"%";
+        }else if(progress.status){
+            whisperStatus.textContent =
+                "Whisper: "+progress.status;
+        }
+    }
+);
+
 
         if(result.chunks && result.chunks.length>0){
             window.addWhisperSubtitles(result.chunks);
